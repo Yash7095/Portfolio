@@ -16,7 +16,6 @@ export default function Navbar() {
   const progressRef                 = useRef(null)
   const scrolledRef                 = useRef(false)
 
-  // Scroll progress — direct DOM write, zero React re-renders per scroll pixel
   useEffect(() => {
     const onScroll = () => {
       const y     = window.scrollY
@@ -26,7 +25,6 @@ export default function Navbar() {
         progressRef.current.style.width = total > 0 ? `${(y / total) * 100}%` : '0%'
       }
 
-      // Only setState when actually crossing the threshold, not every pixel
       const nowScrolled = y > 60
       if (nowScrolled !== scrolledRef.current) {
         scrolledRef.current = nowScrolled
@@ -38,8 +36,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // IntersectionObserver — fires the instant a section enters the viewport,
-  // no scroll events involved, no offset guessing, no lag
   useEffect(() => {
     const ids = navLinks.map(l => l.href.slice(1))
 
@@ -49,8 +45,6 @@ export default function Navbar() {
           if (entry.isIntersecting) setActive(entry.target.id)
         }
       },
-      // Zone: from 5% to 40% from the top of the viewport.
-      // A section becomes active as its top edge enters this band.
       { rootMargin: '-5% 0px -60% 0px', threshold: 0 }
     )
 
@@ -62,7 +56,6 @@ export default function Navbar() {
     return () => observer.disconnect()
   }, [])
 
-  // window.scrollTo is intercepted by Lenis for buttery smooth scrolling
   const scrollTo = href => {
     setMobileOpen(false)
     const el = document.querySelector(href)
@@ -71,7 +64,6 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Scroll progress bar — plain div, width updated by ref, no re-renders */}
       <div
         ref={progressRef}
         className="fixed top-0 left-0 z-[110] h-[2px]"
@@ -90,11 +82,12 @@ export default function Navbar() {
         className="fixed top-0 left-0 right-0 z-[100] transition-all duration-500"
         style={scrolled ? {
           background: 'rgba(10,15,30,0.92)',
-          backdropFilter: 'blur(10px)',
-          WebkitBackdropFilter: 'blur(10px)',
+          backdropFilter: 'blur(8px)',
+          WebkitBackdropFilter: 'blur(8px)',
           borderBottom: '1px solid rgba(255,255,255,0.06)',
           padding: '12px 0',
-        } : { padding: '20px 0' }}
+          willChange: 'transform',
+        } : { padding: '20px 0', willChange: 'transform' }}
       >
         <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
 
@@ -110,13 +103,13 @@ export default function Navbar() {
                 boxShadow: '0 0 20px rgba(6,182,212,0.35)',
               }}
             >
-              <span className="font-mono font-black text-white text-base">K</span>
+              <span className="font-mono font-black text-white text-base">Y</span>
             </div>
             <div className="hidden sm:block text-left">
               <div className="font-mono text-slate-200 text-sm font-semibold group-hover:text-cyan-400 transition-colors">
-                Krishna Garg
+                Yash Gupta
               </div>
-              <div className="font-mono text-slate-600 text-[10px] tracking-wider">Software Developer</div>
+              <div className="font-mono text-slate-600 text-[10px] tracking-wider">Full Stack Developer</div>
             </div>
           </button>
 
@@ -134,10 +127,10 @@ export default function Navbar() {
             ))}
 
             <motion.a
-              href="/resume.pdf"
+              href="/Yash_Gupta_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              download="Krishna_Garg_Resume.pdf"
+              download="Yash_Gupta_Resume.pdf"
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
               className="ml-4 px-5 py-2 rounded-xl font-mono text-xs text-cyan-400 transition-all duration-200 flex items-center gap-1.5"
@@ -216,10 +209,10 @@ export default function Navbar() {
               </div>
               <div className="mt-auto">
                 <a
-                  href="/resume.pdf"
+                  href="/Yash_Gupta_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  download="Krishna_Garg_Resume.pdf"
+                  download="Yash_Gupta_Resume.pdf"
                   className="flex items-center justify-center gap-2 py-3 rounded-xl font-mono text-sm text-cyan-400 transition-all"
                   style={{ border: '1px solid rgba(6,182,212,0.3)', background: 'rgba(6,182,212,0.05)' }}
                 >
@@ -237,7 +230,6 @@ export default function Navbar() {
   )
 }
 
-// Individual nav link with magnetic micro-interaction
 function NavLink({ label, href, index, active, onClick }) {
   const ref = useRef(null)
 

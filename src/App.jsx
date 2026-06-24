@@ -31,16 +31,15 @@ export default function App() {
     return () => clearInterval(timer)
   }, [])
 
-  // Lenis buttery smooth scroll — boots after loading screen exits
   useEffect(() => {
     if (loading) return
 
     const lenis = new Lenis({
-      duration: 0.9,
+      duration: 0.6,
       easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 1.1,
-      touchMultiplier: 2.0,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.5,
     })
 
     let rafId
@@ -59,7 +58,7 @@ export default function App() {
   return (
     <>
       <div className="noise-overlay" />
-<AnimatePresence mode="wait">
+      <AnimatePresence mode="wait">
         {loading ? (
           <LoadingScreen key="loading" progress={Math.min(progress, 100)} />
         ) : (

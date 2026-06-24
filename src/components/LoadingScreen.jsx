@@ -2,9 +2,9 @@ import { motion } from 'framer-motion'
 
 const codeLines = [
   'import React from "react"',
-  'import { Portfolio } from "./Krishna"',
-  'const skills = ["React", ".NET", "Firebase"]',
-  'const experience = "2+ years"',
+  'import { Portfolio } from "./Yash"',
+  'const stack = ["React.js", "Node.js", "MongoDB"]',
+  'const experience = "1+ years"',
   'initializing portfolio...',
   'loading assets...',
   'building 3D scene...',
@@ -42,9 +42,9 @@ export default function LoadingScreen({ progress }) {
           <div className="inline-flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-lg flex items-center justify-center"
               style={{ background: 'linear-gradient(135deg, #06b6d4, #8b5cf6)', boxShadow: '0 0 20px rgba(6,182,212,0.4)' }}>
-              <span className="font-mono font-bold text-white text-lg">K</span>
+              <span className="font-mono font-bold text-white text-lg">Y</span>
             </div>
-            <span className="font-mono text-slate-300 text-lg">Krishna Garg</span>
+            <span className="font-mono text-slate-300 text-lg">Yash Gupta</span>
           </div>
           <p className="text-slate-500 font-mono text-xs">// initializing portfolio</p>
         </motion.div>

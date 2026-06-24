@@ -5,81 +5,66 @@ import { RevealWords } from '../components/SplitText'
 const projects = [
   {
     id: 1,
-    title: 'College ERP — SD College',
-    category: 'Enterprise',
-    description: 'Full-featured college ERP system for SD College Muzaffarnagar managing students, attendance, fees, and academics.',
-    longDesc: 'Developed a comprehensive ERP platform for SD College Muzaffarnagar. Covers student enrollment, attendance tracking, fee management, exam scheduling, result processing, and admin dashboards — streamlining day-to-day college operations.',
-    tech: ['.NET Core MVC', 'C#', 'SQL Server', 'JavaScript'],
+    title: 'ChitChatz',
+    category: 'Full Stack',
+    description: 'Feature-rich real-time chat application with instant messaging, live communication, and secure JWT authentication built on the MERN stack.',
+    longDesc: 'Developed a production-grade real-time chat application using React.js, Node.js, Express.js, MongoDB, and Socket.IO. Implemented secure JWT-based authentication, enabling instant messaging with live communication features and a scalable WebSocket architecture.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'Socket.IO', 'JWT'],
     color: '#8b5cf6',
-    icon: '🎓',
+    icon: '💬',
     number: '01',
-    link: 'https://erp.sdcollegemzn.in',
-    features: ['Student Management', 'Attendance Tracking', 'Fee Management', 'Exam & Results'],
+    features: ['Real-Time Messaging', 'JWT Authentication', 'Socket.IO Events', 'Responsive UI'],
   },
   {
     id: 2,
-    title: 'Bluetooth IoT Config App',
-    category: 'Mobile / IoT',
-    description: 'React Native app connecting to hardware via Bluetooth for WiFi, API endpoint, and sensor configuration.',
-    longDesc: 'Cross-platform mobile app for iOS and Android that communicates with embedded devices over BLE. Field technicians can configure WiFi credentials, API endpoints, and sensor calibration without physical firmware access.',
-    tech: ['React Native', 'Bluetooth LE', 'JavaScript', 'Firebase'],
-    color: '#06b6d4',
-    icon: '📡',
+    title: 'Travel Booking Platform',
+    category: 'Full Stack',
+    description: 'End-to-end travel booking platform for managing trips, destinations, and reservations with secure API design and seamless UX.',
+    longDesc: 'Built a comprehensive travel booking platform allowing users to browse destinations, manage reservations, and complete bookings end-to-end. Developed secure REST APIs, designed responsive multi-device interfaces, and implemented scalable backend services with MongoDB and PostgreSQL.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'REST APIs'],
+    color: '#f97316',
+    icon: '✈',
     number: '02',
-    features: ['BLE Communication', 'WiFi Config', 'Sensor Calibration', 'Remote Update'],
+    features: ['Booking Engine', 'Secure REST APIs', 'User Management', 'Admin Dashboard'],
   },
   {
     id: 3,
-    title: 'Travel Booking Application',
-    category: 'Web App',
-    description: 'Full-stack travel management platform for searching, booking, and managing trips end-to-end.',
-    longDesc: 'A complete travel system allowing users to search and book travel packages including flights, hotels, and itineraries. Features real-time availability, payment integration, and an admin dashboard for package management.',
-    tech: ['React.js', 'JavaScript', '.NET Core', 'SQL'],
-    color: '#f97316',
-    icon: '✈',
+    title: 'Transport Management System',
+    category: 'Full Stack',
+    description: 'Robust transport management solution for route planning, vehicle tracking, and operational management with RBAC and admin controls.',
+    longDesc: 'Developed a full transport management solution covering route planning, vehicle tracking, and daily operational management. Created optimized REST APIs and efficient PostgreSQL database structures, implemented RBAC workflows, and improved operational efficiency through automation.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'RBAC', 'REST APIs'],
+    color: '#06b6d4',
+    icon: '🚌',
     number: '03',
-    features: ['Booking Engine', 'Payment Integration', 'Admin Dashboard', 'Real-time Updates'],
+    features: ['Route Planning', 'Vehicle Tracking', 'RBAC System', 'Reporting'],
   },
   {
     id: 4,
-    title: 'Dynamic PDF Builder',
-    category: 'Tool',
-    description: 'Drag-and-drop PDF template designer that binds to database fields and generates documents on demand.',
-    longDesc: 'Built a sophisticated PDF template builder with a visual drag-and-drop interface. Templates bind to live database fields and auto-generate professional PDFs — invoices, reports, and certificates — at scale.',
-    tech: ['React.js', 'JavaScript', '.NET Core', 'iTextSharp'],
-    color: '#22d3ee',
-    icon: '📄',
+    title: 'School Management ERP',
+    category: 'Full Stack',
+    description: 'Comprehensive school ERP covering student management, attendance, fee tracking, staff administration, and analytics.',
+    longDesc: 'Built a full-featured school management ERP with modules for student enrollment, attendance tracking, fee management, staff administration, and reporting dashboards. Developed REST APIs following MVC architecture with React.js frontend and .NET MVC backend.',
+    tech: ['React.js', '.NET MVC', 'MySQL', 'REST APIs'],
+    color: '#10b981',
+    icon: '🏫',
     number: '04',
-    features: ['Drag & Drop Editor', 'DB Field Binding', 'Live Preview', 'Batch Generation'],
+    features: ['Student Management', 'Attendance System', 'Fee Management', 'Analytics'],
   },
   {
     id: 5,
-    title: 'AIO India Marketplace',
-    category: 'Mobile App',
-    description: 'End-to-end marketplace app for buying and selling products with real-time chat and push notifications.',
-    longDesc: 'A full marketplace mobile application with product listings, buyer-seller messaging, order management, and payment processing. Firebase powers real-time inventory and push notifications.',
-    tech: ['React Native', 'Firebase', 'JavaScript', 'REST APIs'],
+    title: 'Enterprise ERP System',
+    category: 'Backend',
+    description: 'Production-grade ERP backend independently architected with scalable APIs, automated testing, and comprehensive Swagger documentation.',
+    longDesc: 'Independently architected and managed the complete backend for a production ERP system serving schools and industries. Designed scalable PostgreSQL schemas, integrated JWT/RBAC security, implemented automated testing with Jest and Supertest, and produced comprehensive Swagger/OpenAPI documentation.',
+    tech: ['Node.js', 'Express.js', 'PostgreSQL', 'Swagger', 'Jest', 'Supertest', 'JWT'],
     color: '#f59e0b',
-    icon: '🛒',
+    icon: '🏢',
     number: '05',
-    features: ['Product Listings', 'Real-time Chat', 'Order Tracking', 'Push Notifications'],
-  },
-  {
-    id: 6,
-    title: 'Good Ventures',
-    category: 'Web App',
-    description: 'Modern business web platform for Good Ventures — built for performance, clean UX, and real-world scale.',
-    longDesc: 'Designed and developed the Good Ventures web platform from the ground up. Focused on fast load times, responsive design, and a polished user experience that reflects the brand identity.',
-    tech: ['React.js', 'Node.js', 'JavaScript', 'Tailwind CSS'],
-    color: '#10b981',
-    icon: '🚀',
-    number: '06',
-    link: 'https://goodventures.in',
-    features: ['Responsive Design', 'Fast Performance', 'Clean UI', 'SEO Optimized'],
+    features: ['API Architecture', 'Database Design', 'Jest Test Suite', 'Swagger Docs'],
   },
 ]
 
-// ─── Tilt + Magnetic card ─────────────────────────────────────────────────────
 function ProjectCard({ project, index, onClick }) {
   const cardRef = useRef(null)
 
@@ -106,115 +91,68 @@ function ProjectCard({ project, index, onClick }) {
         ref={cardRef}
         onClick={() => onClick(project)}
         className="glass cursor-pointer group relative overflow-hidden h-full"
-        style={{
-          border: `1px solid ${project.color}18`,
-          transition: 'transform 0.22s ease, box-shadow 0.3s ease',
-          transformStyle: 'preserve-3d',
-        }}
+        style={{ border: `1px solid ${project.color}18`, transition: 'transform 0.22s ease, box-shadow 0.3s ease', transformStyle: 'preserve-3d' }}
         onMouseMove={onMouseMove}
         onMouseLeave={onMouseLeave}
-        onMouseEnter={e => {
-          e.currentTarget.style.boxShadow = `0 28px 60px ${project.color}15, 0 0 0 1px ${project.color}20`
-        }}
+        onMouseEnter={e => { e.currentTarget.style.boxShadow = `0 28px 60px ${project.color}15, 0 0 0 1px ${project.color}20` }}
       >
-        {/* Top accent line */}
         <div className="h-[2px]" style={{ background: `linear-gradient(90deg, ${project.color}, ${project.color}20)` }} />
 
-        {/* Large number watermark */}
-        <div
-          className="absolute top-4 right-5 font-black text-6xl leading-none pointer-events-none select-none transition-opacity duration-300 group-hover:opacity-40"
-          style={{ color: `${project.color}12`, fontVariantNumeric: 'tabular-nums' }}
-        >
+        <div className="absolute top-4 right-5 font-black text-6xl leading-none pointer-events-none select-none transition-opacity duration-300 group-hover:opacity-40"
+          style={{ color: `${project.color}12`, fontVariantNumeric: 'tabular-nums' }}>
           {project.number}
         </div>
 
         <div className="p-6">
-          {/* Header row */}
           <div className="flex items-start gap-3 mb-4">
-            <div
-              className="w-11 h-11 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
-              style={{ background: `${project.color}12`, border: `1px solid ${project.color}25` }}
-            >
+            <div className="w-11 h-11 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
+              style={{ background: `${project.color}12`, border: `1px solid ${project.color}25` }}>
               {project.icon}
             </div>
             <div>
-              <span
-                className="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-1"
-                style={{ background: `${project.color}15`, color: project.color, border: `1px solid ${project.color}30` }}
-              >
+              <span className="inline-block px-2.5 py-0.5 rounded-full font-mono text-[10px] mb-1"
+                style={{ background: `${project.color}15`, color: project.color, border: `1px solid ${project.color}30` }}>
                 {project.category}
               </span>
-              <h3 className="font-bold text-slate-200 group-hover:text-white transition-colors text-base leading-tight">
-                {project.title}
-              </h3>
+              <h3 className="font-bold text-slate-200 group-hover:text-white transition-colors text-base leading-tight">{project.title}</h3>
             </div>
           </div>
 
           <p className="text-slate-500 text-sm leading-relaxed mb-5 line-clamp-2">{project.description}</p>
 
-          {/* Feature pills */}
           <div className="flex flex-wrap gap-1.5 mb-5">
             {project.features.slice(0, 3).map(f => (
-              <span
-                key={f}
-                className="px-2 py-0.5 rounded font-mono text-[10px] text-slate-600"
-                style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}
-              >
+              <span key={f} className="px-2 py-0.5 rounded font-mono text-[10px] text-slate-600"
+                style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
                 {f}
               </span>
             ))}
           </div>
 
-          {/* Tech stack */}
           <div className="flex flex-wrap gap-1.5 pt-4 border-t border-slate-800/50">
             {project.tech.map(t => (
-              <span
-                key={t}
-                className="font-mono text-[10px] px-2.5 py-1 rounded-lg"
-                style={{ background: `${project.color}10`, color: project.color, border: `1px solid ${project.color}22` }}
-              >
+              <span key={t} className="font-mono text-[10px] px-2.5 py-1 rounded-lg"
+                style={{ background: `${project.color}10`, color: project.color, border: `1px solid ${project.color}22` }}>
                 {t}
               </span>
             ))}
           </div>
         </div>
 
-        {/* Arrow / live link on hover */}
-        {project.link ? (
-          <a
-            href={project.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={e => e.stopPropagation()}
-            className="absolute bottom-5 right-5 w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-            style={{ background: `${project.color}18`, border: `1px solid ${project.color}35` }}
-          >
-            <svg className="w-3.5 h-3.5" style={{ color: project.color }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>
-        ) : (
-          <motion.div
-            className="absolute bottom-5 right-5 w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-            style={{ background: `${project.color}18`, border: `1px solid ${project.color}35` }}
-          >
-            <svg className="w-3.5 h-3.5" style={{ color: project.color }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
-            </svg>
-          </motion.div>
-        )}
+        <motion.div className="absolute bottom-5 right-5 w-8 h-8 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+          style={{ background: `${project.color}18`, border: `1px solid ${project.color}35` }}>
+          <svg className="w-3.5 h-3.5" style={{ color: project.color }} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+            <path strokeLinecap="round" strokeLinejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
+          </svg>
+        </motion.div>
 
-        {/* Hover glow */}
-        <div
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-          style={{ background: `radial-gradient(circle at 50% 0%, ${project.color}05, transparent 65%)` }}
-        />
+        <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+          style={{ background: `radial-gradient(circle at 50% 0%, ${project.color}05, transparent 65%)` }} />
       </div>
     </motion.div>
   )
 }
 
-// ─── Modal ────────────────────────────────────────────────────────────────────
 function Modal({ project, onClose }) {
   useEffect(() => {
     const onKey = e => { if (e.key === 'Escape') onClose() }
@@ -224,16 +162,13 @@ function Modal({ project, onClose }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       className="fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-8"
       style={{ background: 'rgba(2,5,14,0.88)', backdropFilter: 'blur(16px)' }}
       onClick={onClose}
     >
       <motion.div
-        initial={{ opacity: 0, scale: 0.92, y: 28 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
+        initial={{ opacity: 0, scale: 0.92, y: 28 }} animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.92, y: 28 }}
         transition={{ type: 'spring', damping: 28, stiffness: 280 }}
         className="relative max-w-lg w-full glass overflow-hidden"
@@ -241,21 +176,15 @@ function Modal({ project, onClose }) {
         onClick={e => e.stopPropagation()}
       >
         <div className="h-[2px]" style={{ background: `linear-gradient(90deg, ${project.color}, ${project.color}30)` }} />
-
-        <button
-          onClick={onClose}
+        <button onClick={onClose}
           className="absolute top-4 right-4 w-8 h-8 rounded-lg flex items-center justify-center font-mono text-slate-500 hover:text-white transition-colors text-xs"
-          style={{ background: 'rgba(255,255,255,0.05)' }}
-        >
+          style={{ background: 'rgba(255,255,255,0.05)' }}>
           ESC
         </button>
-
         <div className="p-8">
           <div className="flex items-center gap-4 mb-6">
-            <div
-              className="w-14 h-14 rounded-xl flex items-center justify-center text-3xl"
-              style={{ background: `${project.color}12`, border: `1px solid ${project.color}25` }}
-            >
+            <div className="w-14 h-14 rounded-xl flex items-center justify-center text-3xl"
+              style={{ background: `${project.color}12`, border: `1px solid ${project.color}25` }}>
               {project.icon}
             </div>
             <div>
@@ -263,9 +192,7 @@ function Modal({ project, onClose }) {
               <span className="font-mono text-xs" style={{ color: project.color }}>{project.category}</span>
             </div>
           </div>
-
           <p className="text-slate-300 text-sm leading-relaxed mb-6">{project.longDesc}</p>
-
           <div className="mb-6">
             <h4 className="font-mono text-[10px] text-slate-600 uppercase tracking-widest mb-3">Key Features</h4>
             <div className="grid grid-cols-2 gap-2">
@@ -277,90 +204,46 @@ function Modal({ project, onClose }) {
               ))}
             </div>
           </div>
-
           <div>
             <h4 className="font-mono text-[10px] text-slate-600 uppercase tracking-widest mb-3">Tech Stack</h4>
             <div className="flex flex-wrap gap-2">
               {project.tech.map(t => (
-                <span
-                  key={t}
-                  className="font-mono text-xs px-3 py-1.5 rounded-lg"
-                  style={{ background: `${project.color}12`, color: project.color, border: `1px solid ${project.color}28` }}
-                >
+                <span key={t} className="font-mono text-xs px-3 py-1.5 rounded-lg"
+                  style={{ background: `${project.color}12`, color: project.color, border: `1px solid ${project.color}28` }}>
                   {t}
                 </span>
               ))}
             </div>
           </div>
-
-          {project.link && (
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 flex items-center justify-center gap-2 py-2.5 rounded-xl font-mono text-sm transition-all"
-              style={{
-                color: project.color,
-                border: `1px solid ${project.color}35`,
-                background: `${project.color}08`,
-              }}
-              onMouseEnter={e => { e.currentTarget.style.background = `${project.color}15` }}
-              onMouseLeave={e => { e.currentTarget.style.background = `${project.color}08` }}
-            >
-              <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-              Visit Live Site
-            </a>
-          )}
         </div>
       </motion.div>
     </motion.div>
   )
 }
 
-// ─── Section ──────────────────────────────────────────────────────────────────
 export default function Projects() {
   const [selected, setSelected] = useState(null)
 
   return (
     <section id="projects" className="relative py-32 overflow-hidden" style={{ background: '#0c1220' }}>
       <div className="absolute inset-0 grid-bg opacity-15 pointer-events-none" />
-      <div
-        className="absolute top-1/3 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.04) 0%, transparent 70%)', filter: 'blur(80px)' }}
-      />
+      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.04) 0%, transparent 70%)', filter: 'blur(80px)' }} />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-16">
-
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
+        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.05 }} transition={{ duration: 0.6 }} className="text-center mb-20">
           <p className="section-label mb-3">/ 03 &nbsp;—&nbsp; work</p>
-          <h2 className="section-title">
-            <RevealWords delay={0.1}>Selected Projects</RevealWords>
-          </h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ delay: 0.3 }}
-            className="font-mono text-slate-600 text-xs mt-3"
-          >
+          <h2 className="section-title"><RevealWords delay={0.1}>Selected Projects</RevealWords></h2>
+          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
+            viewport={{ once: true, amount: 0.05 }} transition={{ delay: 0.3 }}
+            className="font-mono text-slate-600 text-xs mt-3">
             // Click any card for full details
           </motion.p>
         </motion.div>
 
-        {/* Cards grid */}
         <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} onClick={setSelected} />
-          ))}
+          {projects.map((p, i) => <ProjectCard key={p.id} project={p} index={i} onClick={setSelected} />)}
         </div>
       </div>
 

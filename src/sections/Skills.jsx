@@ -9,11 +9,11 @@ const categories = [
     color: '#61dafb',
     icon: '⚛',
     skills: [
-      { name: 'React Native', level: 92 },
-      { name: 'React.js',     level: 88 },
-      { name: 'JavaScript',   level: 90 },
-      { name: 'Tailwind CSS', level: 84 },
-      { name: 'HTML / CSS',   level: 86 },
+      { name: 'React.js',        level: 90 },
+      { name: 'JavaScript ES6+', level: 88 },
+      { name: 'TypeScript',      level: 80 },
+      { name: 'HTML5 / CSS3',    level: 86 },
+      { name: 'Bootstrap',       level: 80 },
     ],
   },
   {
@@ -21,29 +21,60 @@ const categories = [
     color: '#8b5cf6',
     icon: '⚙',
     skills: [
-      { name: '.NET Core MVC', level: 88 },
-      { name: 'C#',            level: 86 },
-      { name: 'Node.js',       level: 78 },
-      { name: 'REST APIs',     level: 90 },
+      { name: 'Node.js',    level: 90 },
+      { name: 'Express.js', level: 92 },
+      { name: 'REST APIs',  level: 88 },
+      { name: 'Socket.IO',  level: 78 },
+      { name: 'JWT / RBAC', level: 83 },
     ],
   },
   {
-    title: 'Tools & Infra',
+    title: 'Mobile & Tools',
     color: '#06b6d4',
     icon: '🛠',
     skills: [
-      { name: 'Firebase', level: 82 },
-      { name: 'SQL',      level: 80 },
-      { name: 'Git',      level: 88 },
-      { name: 'VS Code',  level: 95 },
+      { name: 'React Native', level: 80 },
+      { name: 'Expo',         level: 78 },
+      { name: 'Git / GitHub', level: 88 },
+      { name: 'Swagger',      level: 80 },
+    ],
+  },
+  {
+    title: 'Database',
+    color: '#f97316',
+    icon: '🗄',
+    skills: [
+      { name: 'MongoDB',    level: 85 },
+      { name: 'Mongoose',   level: 83 },
+      { name: 'PostgreSQL', level: 82 },
+    ],
+  },
+  {
+    title: 'Testing & QA',
+    color: '#f59e0b',
+    icon: '🧪',
+    skills: [
+      { name: 'Jest',      level: 76 },
+      { name: 'Supertest', level: 74 },
+      { name: 'Postman',   level: 88 },
+    ],
+  },
+  {
+    title: 'Other',
+    color: '#a855f7',
+    icon: '🚀',
+    skills: [
+      { name: 'Python',     level: 72 },
+      { name: 'C',          level: 68 },
+      { name: 'MVC Pattern',level: 84 },
     ],
   },
 ]
 
 const marqueeRows = [
-  ['React Native', 'React.js', 'JavaScript', '.NET Core MVC', 'C#', 'Node.js', 'REST APIs', 'Firebase', 'Git', 'SQL', 'Tailwind CSS', 'HTML5', 'CSS3'],
-  ['TypeScript', 'Node.js', 'Redux', 'Entity Framework', 'Blazor', 'Expo', 'MobX', 'SignalR', 'Azure', 'PostgreSQL', 'SQLite', 'Postman'],
-  ['VS Code', 'Figma', 'GitHub', 'Firebase Auth', 'FCM Push', 'Bluetooth LE', 'PDF Generation', 'ERP Systems', 'Agile', 'Clean Arch', 'MVVM', 'MVC'],
+  ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'PostgreSQL', 'TypeScript', 'JavaScript', 'Socket.IO', 'REST APIs', 'React Native', 'HTML5', 'CSS3'],
+  ['JWT', 'RBAC', 'Jest', 'Supertest', 'Swagger', 'Postman', 'Git', 'GitHub', 'MVC', 'Expo', 'Bootstrap', 'Mongoose'],
+  ['React Native', 'Expo', 'Python', 'C', 'Tailwind CSS', 'npm', 'PostgreSQL', 'MongoDB', 'Node.js', 'Express.js', 'Agile', 'REST APIs'],
 ]
 
 const VP = { once: true, amount: 0.05 }
@@ -59,18 +90,11 @@ function TiltCard({ children, className = '', style = {} }) {
     const y = ((e.clientY - rect.top)  / rect.height - 0.5) * -18
     el.style.transform = `perspective(800px) rotateY(${x}deg) rotateX(${y}deg) scale3d(1.02,1.02,1.02)`
   }
-  const onMouseLeave = () => {
-    if (ref.current) ref.current.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) scale3d(1,1,1)'
-  }
+  const onLeave = () => { if (ref.current) ref.current.style.transform = 'perspective(800px) rotateY(0) rotateX(0) scale3d(1,1,1)' }
 
   return (
-    <div
-      ref={ref}
-      className={className}
-      style={{ transition: 'transform 0.25s ease', transformStyle: 'preserve-3d', ...style }}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-    >
+    <div ref={ref} className={className} style={{ transition: 'transform 0.22s ease', transformStyle: 'preserve-3d', ...style }}
+      onMouseMove={onMouseMove} onMouseLeave={onLeave}>
       {children}
     </div>
   )
@@ -78,19 +102,19 @@ function TiltCard({ children, className = '', style = {} }) {
 
 function SkillBar({ name, level, color, delay }) {
   return (
-    <div className="mb-4 last:mb-0">
-      <div className="flex justify-between mb-1.5">
-        <span className="font-mono text-xs text-slate-300">{name}</span>
-        <span className="font-mono text-xs text-slate-600">{level}%</span>
+    <div className="mb-3 last:mb-0">
+      <div className="flex justify-between items-center mb-1.5">
+        <span className="font-mono text-xs text-slate-400">{name}</span>
+        <span className="font-mono text-[10px] text-slate-600">{level}%</span>
       </div>
-      <div className="h-1 bg-slate-800/80 rounded-full overflow-hidden">
+      <div className="h-[2px] bg-slate-800/60 rounded-full overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
           whileInView={{ width: `${level}%` }}
           viewport={{ once: true, amount: 0.8 }}
-          transition={{ duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.2, delay, ease: [0.22, 1, 0.36, 1] }}
           className="h-full rounded-full"
-          style={{ background: `linear-gradient(90deg, ${color}, ${color}70)`, boxShadow: `0 0 8px ${color}50` }}
+          style={{ background: `linear-gradient(90deg, ${color}, ${color}80)`, boxShadow: `0 0 8px ${color}60` }}
         />
       </div>
     </div>
@@ -99,114 +123,75 @@ function SkillBar({ name, level, color, delay }) {
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative py-32 overflow-hidden" style={{ background: '#0f172a' }}>
-      {/* Glows */}
-      <div className="absolute top-0 left-1/3 w-96 h-96 rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.05) 0%, transparent 70%)', filter: 'blur(80px)' }} />
-      <div className="absolute bottom-0 right-1/3 w-96 h-96 rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(139,92,246,0.05) 0%, transparent 70%)', filter: 'blur(80px)' }} />
+    <section id="skills" className="relative py-32 overflow-hidden" style={{ background: '#0a0f1e' }}>
+      <div className="absolute inset-0 grid-bg opacity-20 pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
+        style={{ background: 'radial-gradient(circle, rgba(6,182,212,0.04) 0%, transparent 70%)', filter: 'blur(80px)' }} />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-16">
 
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VP}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
+        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ duration: 0.6 }} className="text-center mb-20">
           <p className="section-label mb-3">/ 02 &nbsp;—&nbsp; skills</p>
-          <h2 className="section-title">
-            <RevealWords delay={0.1}>Tech Stack</RevealWords>
-          </h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={VP}
-            transition={{ delay: 0.3 }}
-            className="font-mono text-slate-600 text-xs mt-3"
-          >
-            // Technologies I work with daily
+          <h2 className="section-title"><RevealWords delay={0.1}>Tech Stack</RevealWords></h2>
+          <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VP} transition={{ delay: 0.3 }}
+            className="font-mono text-slate-600 text-xs mt-3">
+            // Technologies I build with daily
           </motion.p>
         </motion.div>
 
-        {/* ── Marquee rows ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={VP}
-          transition={{ delay: 0.2 }}
-          className="mb-20 space-y-3 select-none"
-        >
+        {/* Marquee rows */}
+        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={VP} transition={{ delay: 0.2 }}
+          className="mb-20 space-y-3 select-none overflow-hidden">
           {marqueeRows.map((row, ri) => (
-            <MarqueeText
-              key={ri}
-              reverse={ri % 2 === 1}
-              speed={ri === 1 ? 22 : 30}
-              items={row.map(tech => (
-                <span
-                  key={tech}
-                  className="skill-badge inline-flex items-center gap-1.5 px-4 py-2 rounded-full font-mono text-xs"
-                  style={{
-                    background: ri === 0 ? 'rgba(6,182,212,0.06)' : ri === 1 ? 'rgba(139,92,246,0.06)' : 'rgba(255,255,255,0.04)',
-                    border: `1px solid ${ri === 0 ? 'rgba(6,182,212,0.18)' : ri === 1 ? 'rgba(139,92,246,0.18)' : 'rgba(255,255,255,0.07)'}`,
-                    color: ri === 0 ? '#06b6d4' : ri === 1 ? '#8b5cf6' : '#64748b',
-                  }}
-                >
-                  <span className="text-[8px] opacity-50">◆</span>
-                  {tech}
-                </span>
-              ))}
-            />
+            <div key={ri} className="overflow-hidden">
+              <div className={ri % 2 === 0 ? 'marquee-track-left' : 'marquee-track-right'}>
+                {[...row, ...row].map((tech, ti) => (
+                  <span key={ti}
+                    className="inline-flex items-center gap-2 mx-3 px-4 py-2 rounded-lg font-mono text-xs text-slate-500 skill-badge"
+                    style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
+                    <span className="text-cyan-800">◆</span>
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
         </motion.div>
 
-        {/* ── Tilt skill cards ── */}
-        <div className="grid md:grid-cols-3 gap-6">
+        {/* Skill cards */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {categories.map(({ title, color, icon, skills }, ci) => (
             <motion.div
               key={title}
-              initial={{ opacity: 0, y: 36 }}
+              initial={{ opacity: 0, y: 32 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={VP}
-              transition={{ duration: 0.65, delay: ci * 0.1, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.65, delay: ci * 0.08, ease: [0.22, 1, 0.36, 1] }}
             >
-              <TiltCard
-                className="glass glow-pulse h-full"
-                style={{ border: `1px solid ${color}15` }}
-              >
-                <div className="h-[2px] w-full rounded-t-2xl"
-                  style={{ background: `linear-gradient(90deg, ${color}, ${color}30)` }} />
-
-                <div className="p-6">
-                  <div className="flex items-center gap-3 mb-6 pb-4 border-b border-slate-800/50">
-                    <div
-                      className="w-10 h-10 rounded-xl flex items-center justify-center text-lg"
-                      style={{ background: `${color}12`, border: `1px solid ${color}25` }}
-                    >
-                      {icon}
+              <TiltCard className="h-full">
+                <div className="glass h-full" style={{ border: `1px solid ${color}18` }}>
+                  <div className="h-[2px] rounded-t-2xl" style={{ background: `linear-gradient(90deg, ${color}, ${color}20)` }} />
+                  <div className="p-5">
+                    <div className="flex items-center gap-3 mb-5 pb-4 border-b border-slate-800/40">
+                      <div className="w-9 h-9 rounded-xl flex items-center justify-center text-base"
+                        style={{ background: `${color}12`, border: `1px solid ${color}25` }}>
+                        {icon}
+                      </div>
+                      <div>
+                        <h3 className="font-mono font-semibold text-slate-200 text-sm">{title}</h3>
+                        <span className="font-mono text-[10px] text-slate-600">{skills.length} skills</span>
+                      </div>
+                      <motion.div
+                        animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
+                        transition={{ duration: 2.5, repeat: Infinity, delay: ci * 0.3 }}
+                        className="ml-auto w-2 h-2 rounded-full flex-shrink-0"
+                        style={{ background: color, boxShadow: `0 0 8px ${color}` }}
+                      />
                     </div>
-                    <div>
-                      <h3 className="font-mono font-semibold text-slate-200 text-sm">{title}</h3>
-                      <span className="font-mono text-xs text-slate-600">{skills.length} skills</span>
-                    </div>
-                    <motion.div
-                      animate={{ scale: [1, 1.5, 1], opacity: [0.6, 1, 0.6] }}
-                      transition={{ duration: 2, repeat: Infinity, delay: ci * 0.5 }}
-                      className="ml-auto w-2 h-2 rounded-full"
-                      style={{ background: color, boxShadow: `0 0 6px ${color}` }}
-                    />
+                    {skills.map((s, si) => (
+                      <SkillBar key={s.name} {...s} color={color} delay={ci * 0.08 + si * 0.06} />
+                    ))}
                   </div>
-
-                  {skills.map((skill, si) => (
-                    <SkillBar
-                      key={skill.name}
-                      {...skill}
-                      color={color}
-                      delay={ci * 0.1 + si * 0.07}
-                    />
-                  ))}
                 </div>
               </TiltCard>
             </motion.div>

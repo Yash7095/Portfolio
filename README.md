@@ -1,4 +1,4 @@
-# Krishna Garg — Developer Portfolio
+# Yash Gupta — Developer Portfolio
 
 A modern, dark futuristic developer portfolio built with React.js, Vite, Tailwind CSS, React Three Fiber, and Framer Motion.
 
@@ -6,24 +6,34 @@ A modern, dark futuristic developer portfolio built with React.js, Vite, Tailwin
 
 - **React 18** + **Vite 5** — Fast development and build
 - **Tailwind CSS 3** — Utility-first styling
-- **React Three Fiber** + **Three.js** — 3D hero scene with floating orbs, particles, and orbit rings
+- **React Three Fiber** + **Three.js** — 3D hero scene with rotating wireframe cages, orbit rings, and floating tech orbs
 - **Framer Motion** — Smooth animations and page transitions
 - **React Intersection Observer** — Scroll-triggered animations
+- **Lenis** — Smooth scroll
 
 ## Features
 
 - Animated loading screen with terminal-style progress
 - Custom cursor with smooth lag effect
-- 3D hero section with orbiting tech spheres, particle field, and distort material
+- 3D hero section with rotating wireframe geometry, orbit rings, and tech orbs
 - Typing animation with multiple roles
 - Glassmorphism cards with hover glow effects
-- Skill bars with animated fill on scroll
+- Animated counters and skill bars on scroll
 - Interactive project cards with modal detail view
-- Career timeline in Experience section
-- Contact form with success state
+- Career timeline in Experience section (Alphasoft Technologies → Faspi Enterprises)
+- Contact form with EmailJS integration
 - Developer terminal footer
 - Fully responsive (mobile, tablet, desktop)
 - Dark futuristic theme (navy + cyan + purple neon)
+
+## Projects
+
+| # | Project | Stack |
+|---|---------|-------|
+| 01 | **ChitChatz** — Real-time chat app | React, Node, Express, MongoDB, Socket.IO, JWT |
+| 02 | **Travel Booking Platform** — Trip & reservation management | React, Node, Express, MongoDB, PostgreSQL |
+| 03 | **Transport Management System** — Route planning & vehicle tracking | React, Node, Express, PostgreSQL, RBAC |
+| 04 | **School Management ERP** — Full school administration suite | React, .NET MVC, MySQL |
 
 ## Project Structure
 
@@ -35,7 +45,8 @@ portfolio/
 ├── tailwind.config.js
 ├── postcss.config.js
 ├── public/
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── Yash_Gupta_Resume.pdf
 └── src/
     ├── main.jsx
     ├── App.jsx
@@ -44,19 +55,20 @@ portfolio/
     │   ├── Navbar.jsx        # Sticky nav with active section detection
     │   ├── LoadingScreen.jsx # Terminal-style loading with progress bar
     │   ├── CustomCursor.jsx  # Custom cursor with lag effect
+    │   ├── SplitText.jsx     # Word-reveal animation component
     │   └── Footer.jsx        # Developer terminal footer
     ├── sections/
     │   ├── Hero.jsx          # 3D R3F scene + hero content
-    │   ├── About.jsx         # About + stats + code block
+    │   ├── About.jsx         # About + stats + highlights
     │   ├── Skills.jsx        # Skill bars + tech badge cloud
     │   ├── Projects.jsx      # Project cards + modal details
-    │   ├── Experience.jsx    # Experience card + career timeline
-    │   └── Contact.jsx       # Contact info + form
+    │   ├── Experience.jsx    # Career timeline + responsibilities
+    │   └── Contact.jsx       # Contact info + EmailJS form
     ├── hooks/
-    │   ├── useScrollAnimation.js  # Scroll visibility + progress hooks
-    │   └── useMousePosition.js    # Mouse position tracking hooks
+    │   ├── useScrollAnimation.js
+    │   └── useMousePosition.js
     └── utils/
-        └── animations.js     # Reusable Framer Motion variants
+        └── animations.js
 ```
 
 ## Getting Started
@@ -68,8 +80,9 @@ portfolio/
 
 ### Installation
 
-1. Navigate to the portfolio directory:
+1. Clone the repository:
    ```bash
+   git clone https://github.com/your-username/portfolio.git
    cd portfolio
    ```
 
@@ -96,10 +109,16 @@ Preview the production build:
 npm run preview
 ```
 
+## Contact Form (EmailJS)
+
+The contact form uses EmailJS. To configure it:
+
+1. Create an account at [emailjs.com](https://emailjs.com)
+2. In `src/sections/Contact.jsx`, replace the service/template/public key placeholders with your own credentials.
+
 ## Customization
 
-### Personal Info
-Update these files with your real details:
+To use this as a template, update these files with your details:
 
 - **`src/sections/Hero.jsx`** — Name, role, description, social links
 - **`src/sections/About.jsx`** — Bio text, stats, highlights
@@ -109,42 +128,25 @@ Update these files with your real details:
 - **`src/sections/Contact.jsx`** — Email, GitHub, LinkedIn links
 - **`src/components/Footer.jsx`** — Social links and email
 - **`src/components/Navbar.jsx`** — Email in Hire Me button
+- **`index.html`** — Meta description, title, keywords
 
-### Contact Form (EmailJS)
+## Theme Colors
 
-To make the contact form actually send emails:
-
-1. Create an account at [emailjs.com](https://emailjs.com)
-2. Install: `npm install @emailjs/browser`
-3. In `src/sections/Contact.jsx`, replace the `handleSubmit` function:
-   ```js
-   import emailjs from '@emailjs/browser'
-
-   const handleSubmit = async (e) => {
-     e.preventDefault()
-     setStatus('sending')
-     try {
-       await emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', formRef.current, 'YOUR_PUBLIC_KEY')
-       setStatus('sent')
-     } catch {
-       setStatus('error')
-     }
-   }
-   ```
-
-### Colors
-Theme colors are in `tailwind.config.js` and `src/index.css`. Primary accent: `#06b6d4` (cyan), secondary: `#8b5cf6` (purple).
+Primary: `#06b6d4` (cyan) · Secondary: `#8b5cf6` (purple) · Configured in `tailwind.config.js` and `src/index.css`.
 
 ## Dependencies
 
 ```
-react                      ^18.3.1
-react-dom                  ^18.3.1
-@react-three/fiber         ^8.17.5
-@react-three/drei          ^9.109.2
-three                      ^0.167.1
-framer-motion              ^11.3.28
-react-intersection-observer ^9.13.1
+react                        ^18.3.1
+react-dom                    ^18.3.1
+@react-three/fiber           ^8.17.5
+@react-three/drei            ^9.109.2
+@react-three/postprocessing  ^2.16.2
+three                        ^0.167.1
+framer-motion                ^11.3.28
+lenis                        ^1.1.13
+react-intersection-observer  ^9.13.1
+@emailjs/browser             ^4.3.3
 ```
 
 ## License

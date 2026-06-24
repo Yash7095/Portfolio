@@ -26,17 +26,17 @@ function Counter({ to, suffix = '', duration = 1800 }) {
 }
 
 const stats = [
-  { value: 2,   suffix: '+', label: 'Years Experience', icon: '⚡' },
-  { value: 10,  suffix: '+', label: 'Projects Shipped',  icon: '🚀' },
-  { value: 5,   suffix: '+', label: 'Tech Stacks',        icon: '🛠' },
+  { value: 1,   suffix: '+', label: 'Years Experience', icon: '⚡' },
+  { value: 5,   suffix: '+', label: 'Projects Shipped',  icon: '🚀' },
+  { value: 10,  suffix: '+', label: 'Tech Stacks',        icon: '🛠' },
   { value: 100, suffix: '%', label: 'Dedication',          icon: '🎯' },
 ]
 
 const highlights = [
-  { label: 'Mobile Development',  desc: 'Cross-platform iOS & Android with React Native', color: '#61dafb' },
-  { label: 'Backend Engineering', desc: '.NET Core APIs, services & databases',           color: '#8b5cf6' },
-  { label: 'Enterprise Systems',  desc: 'ERP, billing & management platforms',            color: '#06b6d4' },
-  { label: 'IoT Integration',     desc: 'Bluetooth device configuration & firmware',      color: '#f97316' },
+  { label: 'Full Stack Development',  desc: 'Scalable MERN stack web applications end-to-end', color: '#61dafb' },
+  { label: 'Backend Engineering', desc: 'Node.js & Express.js REST APIs with MVC architecture', color: '#8b5cf6' },
+  { label: 'Mobile Development',  desc: 'Cross-platform apps with React Native & Expo',         color: '#06b6d4' },
+  { label: 'Database Design',     desc: 'MongoDB & PostgreSQL schema design and optimization',   color: '#f97316' },
 ]
 
 const VP = { once: true, amount: 0.05 }
@@ -96,10 +96,10 @@ export default function About() {
               <div className="p-5 font-mono text-sm space-y-1.5">
                 <div><span className="text-purple-400">const</span> <span className="text-cyan-400">me</span> <span className="text-slate-500">=</span> {'{'}</div>
                 {[
-                  ['name',       '"Krishna Garg"'],
-                  ['role',       '"Software Developer"'],
-                  ['experience', '"2+ years"'],
-                  ['location',   '"India 🇮🇳"'],
+                  ['name',       '"Yash Gupta"'],
+                  ['role',       '"Full Stack Developer"'],
+                  ['experience', '"1+ years"'],
+                  ['location',   '"Noida, India 🇮🇳"'],
                   ['status',     '"Open to Work ✓"'],
                 ].map(([key, val], idx) => (
                   <motion.div
@@ -123,9 +123,9 @@ export default function About() {
             {/* Bio text */}
             <div className="space-y-4 text-slate-400 leading-relaxed mb-8">
               {[
-                "I'm a passionate Software Developer with 2+ years of hands-on experience building production-grade applications across mobile, web, and enterprise domains.",
-                'I specialize in React Native for cross-platform mobile development and .NET Core MVC for robust backend services. I\'ve shipped everything from ERP systems and IoT tools to travel platforms and dynamic PDF builders.',
-                'My philosophy: clean architecture + pragmatic problem-solving. I care about maintainable code that delivers real value.',
+                "I'm a passionate Full Stack Developer with 1+ years of professional experience building production-grade web and mobile applications across enterprise and commercial domains.",
+                "I specialize in the MERN stack (MongoDB, Express.js, React.js, Node.js) along with PostgreSQL and TypeScript. I've built ERP systems, school management platforms, transport management solutions, booking applications, and real-time communication systems.",
+                'My philosophy: clean architecture + pragmatic problem-solving. I care about maintainable code, optimized performance, and delivering real business value.',
               ].map((para, i) => (
                 <motion.p
                   key={i}
